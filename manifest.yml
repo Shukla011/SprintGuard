@@ -1,0 +1,32 @@
+modules:
+  jira:projectPage:
+    - key: sprintguard-project-page
+      title: SprintGuard
+      resource: sprintguard-ui
+      resolver:
+        function: sprintguard-resolver
+      layout: native
+      icon: resource:sprintguard-ui;icon.svg
+  function:
+    - key: sprintguard-resolver
+      handler: resolvers.handler
+resources:
+  - key: sprintguard-ui
+    path: static/app/dist
+app:
+  # Run forge register to replace this local lint placeholder with your app ID.
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  runtime:
+    name: nodejs24.x
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:board-scope:jira-software
+    - read:project:jira
+    - read:sprint:jira-software
+    - read:issue-details:jira
+    - read:jql:jira
+  content:
+    styles:
+      - unsafe-inline
